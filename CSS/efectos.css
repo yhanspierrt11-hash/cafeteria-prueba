@@ -1,0 +1,45 @@
+/* =========================
+   EFECTOS Y ANIMACIONES
+   El contenido permanece visible si el navegador
+   no soporta animaciones vinculadas al scroll.
+========================= */
+
+/* Carrusel de portada */
+@keyframes carrusel {
+    0%, 29% { opacity: 1; }
+    34%, 95% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* Entrada suave de elementos */
+@keyframes entrada {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.aparecer {
+    animation: entrada .8s ease both;
+}
+
+/* Efectos de enlace y botones */
+a, button { -webkit-tap-highlight-color: transparent; }
+a:focus-visible { outline: 2px solid var(--caramelo); outline-offset: 4px; }
+
+/* Animaciones de scroll si el navegador las admite */
+@supports (animation-timeline: view()) {
+    .aparecer {
+        animation: entrada .8s ease both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 30%;
+    }
+}
+
+/* Respeta la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}
